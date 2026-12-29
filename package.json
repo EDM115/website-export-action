@@ -1,21 +1,45 @@
 {
   "name": "website-export-action",
-  "version": "0.0.4",
+  "version": "1.0.0",
+  "description": "Export a rendered webpage to PDF, images, Markdown, plain text, HTML or MHTML with Chrome",
   "private": true,
   "type": "module",
-  "main": "index.js",
+  "main": "dist/index.js",
   "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "build": "tsdown",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "test": "node --test",
+    "typecheck": "tsrs --noEmit"
+  },
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@puppeteer/browsers": "^2.10.8",
-    "fs-extra": "^11.3.1",
-    "puppeteer-core": "^24.19.0",
-    "turndown": "^7.2.1"
+    "@actions/core": "~3.0.1",
+    "@ghostery/adblocker": "~2.20.3",
+    "@puppeteer/browsers": "~3.3.3",
+    "pdfkit": "~0.21.0",
+    "puppeteer-core": "~26.3.0",
+    "turndown": "~7.2.5",
+    "yauzl": "~3.4.0"
   },
   "devDependencies": {
-    "@vercel/ncc": "^0.38.3"
-  },
-  "scripts": {
-    "build": "ncc build index.js -o dist --license licenses.txt"
+    "@types/node": "^24.19.5",
+    "@types/pdfkit": "~0.17.7",
+    "@types/pngjs": "~6.0.5",
+    "@types/turndown": "~5.0.6",
+    "edm115-lint": "~0.2.1",
+    "oxfmt": "~0.85.0",
+    "oxlint": "~1.100.0",
+    "pngjs": "~7.0.0",
+    "tsdown": "~0.23.13",
+    "tsrs": "~7.1.0",
+    "yaml": "~2.9.1"
   }
 }

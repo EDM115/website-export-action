@@ -1,30 +1,72 @@
-name: "Export website"
-description: "Load a webpage in real Chrome, clean banners/ads, expand content, lazy-scroll, then export as raw/pdf/png/jpg/webp/md"
-author: "EDM115"
+name: Export website
+description: Export a rendered webpage to PDF, images, Markdown, text, HTML or MHTML with Chrome, including long and lazy-loaded pages
+author: EDM115
 branding:
-  icon: "aperture"
-  color: "orange"
+  icon: aperture
+  color: orange
 
 inputs:
   webpage:
-    description: "The URL to capture"
+    description: Absolute HTTP or HTTPS URL to open
     required: true
-  clean:
-    description: '"off" | "banners" (default) | "complete"'
-    required: false
-    default: "banners"
   format:
-    description: '"pdf" | "raw" | "md" | "jpg" | "webp" | "png"'
+    description: Comma-separated list of pdf, png, jpg (or jpeg), webp, md, txt, html, mhtml or raw (mhtml and html)
     required: true
   name:
-    description: "Override output file name (no extension)"
-    required: false
+    description: Base filename without an extension. Defaults to a name derived from the URL
+  output-dir:
+    description: Directory under the workspace, with slash-separated components
+    default: "."
+  clean:
+    description: Choose off, banners (hide consent prompts and floating UI) or complete (also block common ad and tracker hosts)
+    default: banners
+  hide:
+    description: Extra CSS selector or selector list to hide, even with cleaning off
+  expand:
+    description: Open details and click recognized disclosure buttons
+    default: "true"
+  block-media:
+    description: Skip image, audio, video and font requests to reduce resource use
+    default: "false"
+  wait-for:
+    description: CSS selector that must be visible before preparing the page
+  scroll-container:
+    description: CSS selector for the panel to scroll (by default the action detects the main scroller)
+  virtualized:
+    description: Automatically detect recycled rows, or force virtualized capture with true or ordinary document capture with false
+    default: "auto"
+  block-selector:
+    description: Override automatic row selection for md, txt and html, implies virtualized mode
+  max-scroll-steps:
+    description: Maximum number of scroll advances before failing, or 0 to skip scrolling
+    default: "2000"
+  scroll-delay:
+    description: Milliseconds to wait after each scroll advance
+    default: "80"
+  timeout:
+    description: Maximum capture time in seconds after opening the browser tab
+    default: "300"
+  width:
+    description: Browser viewport width in CSS pixels
+    default: "1366"
+  height:
+    description: Browser viewport height in CSS pixels
+    default: "900"
+  tile-height:
+    description: Maximum screenshot height in pixels per file, large pages are split automatically
+    default: "8192"
+  quality:
+    description: JPEG and WebP quality from 1 to 100
+    default: "85"
+
 outputs:
   name:
-    description: "Final filename (with extension)"
+    description: Filename of the first exported file, including its extension
   path:
-    description: "Absolute path to the output file"
+    description: Absolute path to the first exported file
+  paths:
+    description: Newline-separated absolute paths to every exported file, in format and tile order
 
 runs:
-  using: "node24"
-  main: "dist/index.js"
+  using: node24
+  main: dist/index.js

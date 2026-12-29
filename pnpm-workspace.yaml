@@ -1,2 +1,6 @@
-onlyBuiltDependencies:
-  - puppeteer
+permissions:
+  tsdown:
+    skills: false
+
+resolutionMode: highest
+savePrefix: "~"

@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @page {
+    size: 640px 1024px;
+    margin: 0;
+  }
+  html,
+  body,
+  #notion-app {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+  #notion-app {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+  }
+  .notion-scroller {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  section {
+    height: 1024px;
+    color: white;
+  }
+  h2 {
+    margin: 0;
+  }
+</style>
+<div id="notion-app">
+  <div class="notion-scroller"><main></main></div>
+</div>
+<script>
+  const panel = document.querySelector(".notion-scroller")
+  const article = document.querySelector("main")
+  function append() {
+    const index = article.children.length + 1
+    const block = document.createElement("section")
+    block.dataset.blockId = index
+    block.style.backgroundColor = "rgb(" + index + ", 120, 80)"
+    block.innerHTML = "<h2>Section " + index + "</h2><details><summary>Example</summary>Answer " + index + "</details>"
+    article.append(block)
+  }
+  for (let i = 0; i < 34; i++) append()
+  panel.addEventListener("scroll", () => {
+    if (panel.scrollTop + panel.clientHeight === panel.scrollHeight && article.children.length < 36) setTimeout(append, 90)
+  })
+</script>

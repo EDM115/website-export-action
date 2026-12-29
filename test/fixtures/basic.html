@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Plain test document</title>
+<div class="cookie-banner"><button onclick="document.body.textContent = 'wrong choice'">Accept all</button>Consent prompt</div>
+<div class="ad-container">Ad slot</div>
+<h1>Guide</h1>
+<p class="banner">This banner is part of the article.</p>
+<details name="group">
+  <summary>Part one</summary>
+  First answer
+</details>
+<details name="group">
+  <summary>Part two</summary>
+  Second answer
+</details>
+<button aria-expanded="false" aria-controls="extra" onclick="document.getElementById('extra').textContent += 'Clicked once'">Show more</button>
+<p id="extra"></p>
+<form action="unwanted"><button>Show all</button></form>
+<button onclick="document.body.textContent = 'wrong choice'">OK</button>
+<a href="api/intro">Read more</a>
+<img alt="sample" src="image.svg?doubleclick.net" />
+<pre><code class="language-js">const a = 1 &lt; 2</code></pre>
+<script>
+  const marker = document.createElement("p")
+  marker.id = "loaded"
+  marker.textContent = "Asynchronous content"
+  setTimeout(() => document.body.append(marker), 150)
+  setInterval(() => (marker.dataset.time = Date.now()), 25)
+</script>

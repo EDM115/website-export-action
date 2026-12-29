@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body {
+    margin: 0;
+  }
+  #panel {
+    height: 100vh;
+    overflow-y: auto;
+  }
+  aside {
+    float: left;
+    width: 43%;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  aside div {
+    height: 250000px;
+  }
+  #spacer {
+    height: 64000px;
+    position: relative;
+  }
+  p {
+    position: absolute;
+    margin: 0;
+    height: 32px;
+  }
+</style>
+<div id="panel"><div id="spacer"></div></div>
+<script>
+  const panel = document.getElementById("panel")
+  if (location.search) panel.insertAdjacentHTML("beforebegin", "<aside><div>Long navigation sidebar</div></aside>")
+  const spacer = document.getElementById("spacer")
+  const rows = Array.from({ length: 32 }, () => spacer.appendChild(document.createElement("p")))
+  function render() {
+    const start = Math.floor(panel.scrollTop / 32)
+    rows.forEach((row, i) => {
+      const index = start + i
+      row.hidden = index >= 2000
+      if (!location.search) row.dataset.index = index
+      row.style.top = index * 32 + "px"
+      row.textContent = "Record " + index
+    })
+  }
+  panel.addEventListener("scroll", render)
+  render()
+</script>
